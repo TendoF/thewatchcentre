@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Watch Centre – Genuine Watches & Accessories, Harare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET ───────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:   #b8962e;
+  --gold2:  #9a7a22;
+  --gold-lt:#f5e6c0;
+  --navy:   #0d1b2a;
+  --navy2:  #1a2d40;
+  --white:  #ffffff;
+  --cream:  #faf8f4;
+  --gray1:  #f4f4f2;
+  --gray2:  #e4e2de;
+  --gray3:  #9a9890;
+  --text:   #1a1a18;
+  --link:   #6b4c11;
+  --red:    #b52a1c;
+  --font-h: 'Cormorant Garamond',Georgia,serif;
+  --font-b: 'Inter','Helvetica Neue',sans-serif;
+  --r:      3px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-b);color:var(--text);background:var(--gray1);font-size:14px}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ─── TOPBAR ──────────────────────────────────────── */
+.topbar{
+  background:var(--navy);color:#fff;
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;position:sticky;top:0;z-index:1000;min-height:58px;
+}
+.logo-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:36px;height:36px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-icon svg{width:20px;height:20px;fill:#fff}
+.logo-text{font-family:var(--font-h);font-size:20px;font-weight:700;letter-spacing:0.5px;color:#fff;line-height:1}
+.logo-text span{color:var(--gold)}
+.logo-sub{font-size:10px;color:var(--gray3);letter-spacing:1px;text-transform:uppercase;margin-top:2px}
+
+.topbar-deliver{display:flex;flex-direction:column;margin-left:10px;font-size:11px;color:var(--gray3);white-space:nowrap}
+.topbar-deliver strong{font-size:13px;color:#fff}
+
+.topbar-search{
+  flex:1;display:flex;border-radius:var(--r);overflow:hidden;
+  max-width:680px;min-width:0;
+}
+.topbar-search select{background:var(--gray2);border:none;padding:0 10px;font-size:12px;cursor:pointer;flex-shrink:0;border-right:1px solid #bbb;color:var(--text)}
+.topbar-search input{flex:1;border:none;padding:9px 14px;font-size:14px;outline:none;min-width:0;color:var(--text)}
+.topbar-search .sbtn{background:var(--gold);padding:0 16px;display:flex;align-items:center;transition:background .15s}
+.topbar-search .sbtn:hover{background:var(--gold2)}
+.topbar-search .sbtn svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.5}
+
+.topbar-actions{display:flex;gap:4px;margin-left:auto;align-items:center}
+.topbar-actions a{color:#fff;padding:5px 9px;font-size:12px;border:1px solid transparent;border-radius:var(--r);white-space:nowrap;transition:border-color .15s;display:flex;flex-direction:column}
+.topbar-actions a span:first-child{color:var(--gray3);font-size:11px}
+.topbar-actions a span:last-child{font-weight:700;font-size:13px}
+.topbar-actions a:hover{border-color:#fff}
+.cart-btn{display:flex;align-items:center;gap:5px;font-weight:700;font-size:13px;color:#fff;padding:5px 9px;border:1px solid transparent;border-radius:var(--r);transition:border-color .15s}
+.cart-btn:hover{border-color:#fff}
+.cart-btn svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8}
+.cart-count{color:var(--gold);font-size:18px;font-weight:800}
+
+/* ─── NAVBAR ──────────────────────────────────────── */
+.navbar{
+  background:var(--navy2);display:flex;align-items:center;gap:2px;
+  padding:0 20px;overflow-x:auto;scrollbar-width:none;
+}
+.navbar::-webkit-scrollbar{display:none}
+.navbar a{color:#fff;padding:9px 13px;font-size:13px;white-space:nowrap;border:1px solid transparent;border-radius:var(--r);transition:border-color .15s}
+.navbar a:hover{border-color:rgba(255,255,255,.5)}
+.navbar .hbg{display:flex;align-items:center;gap:6px;font-weight:700}
+.navbar .hbg svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2}
+
+/* ─── HERO ────────────────────────────────────────── */
+.hero-wrap{position:relative;overflow:hidden;background:#111;user-select:none}
+.hero-track{display:flex;transition:transform .55s cubic-bezier(.4,0,.2,1)}
+.hero-slide{min-width:100%;position:relative;overflow:hidden}
+.hero-slide img{width:100%;height:440px;object-fit:cover;object-position:center;display:block;filter:brightness(.75)}
+.hero-content{
+  position:absolute;top:50%;left:7%;transform:translateY(-50%);
+  background:rgba(13,27,42,.82);
+  padding:24px 28px;border-radius:4px;max-width:340px;
+  backdrop-filter:blur(6px);border-left:3px solid var(--gold);
+}
+.hero-content h2{font-family:var(--font-h);font-size:26px;font-weight:700;color:#fff;margin-bottom:8px;line-height:1.2}
+.hero-content p{font-size:13px;color:rgba(255,255,255,.75);margin-bottom:16px;line-height:1.5}
+.btn-hero{
+  display:inline-block;padding:10px 22px;
+  background:var(--gold);color:#fff;font-weight:700;font-size:13px;
+  border-radius:20px;letter-spacing:.3px;transition:background .15s;
+}
+.btn-hero:hover{background:var(--gold2)}
+.hero-arr{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(255,255,255,.15);backdrop-filter:blur(4px);
+  border:none;font-size:24px;padding:14px 9px;cursor:pointer;
+  color:#fff;z-index:10;transition:background .15s;
+}
+.hero-arr:hover{background:rgba(255,255,255,.3)}
+.hero-arr.l{left:0;border-radius:0 3px 3px 0}
+.hero-arr.r{right:0;border-radius:3px 0 0 3px}
+.hero-dots{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
+.hero-dots span{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:background .2s}
+.hero-dots span.active{background:var(--gold)}
+
+/* ─── SECTIONS ────────────────────────────────────── */
+.section{background:var(--white);margin:12px 18px;border-radius:4px;padding:22px}
+.sec-hdr{display:flex;align-items:baseline;margin-bottom:16px;gap:8px}
+.sec-title{font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--navy);margin-bottom:0}
+.sec-link{color:var(--link);font-size:13px;font-weight:600;margin-left:auto;white-space:nowrap}
+.sec-link:hover{text-decoration:underline}
+
+/* ─── CATEGORY GRID ───────────────────────────────── */
+.cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat-card{text-align:center}
+.cat-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;margin-bottom:9px;border:3px solid var(--gray2);transition:border-color .2s,transform .2s}
+.cat-card:hover img{border-color:var(--gold);transform:scale(1.04)}
+.cat-card span{font-size:13px;font-weight:600;color:var(--navy)}
+
+/* ─── DEAL BANNERS ────────────────────────────────── */
+.deals-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.deal-card{border-radius:4px;overflow:hidden;position:relative;cursor:pointer}
+.deal-card img{width:100%;height:170px;object-fit:cover;transition:transform .3s}
+.deal-card:hover img{transform:scale(1.04)}
+.deal-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(13,27,42,.8));color:#fff;padding:12px 14px 10px;font-size:13px;font-weight:700}
+.deal-badge{position:absolute;top:10px;left:10px;background:var(--gold);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:2px}
+
+/* ─── PRODUCT SCROLL ──────────────────────────────── */
+.prod-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.prod-scroll::-webkit-scrollbar{display:none}
+.prod-card{
+  min-width:172px;max-width:172px;scroll-snap-align:start;
+  background:var(--white);border:1px solid var(--gray2);
+  border-radius:4px;padding:12px;flex-shrink:0;
+  transition:box-shadow .2s;display:flex;flex-direction:column;
+}
+.prod-card:hover{box-shadow:0 3px 14px rgba(0,0,0,.12)}
+.prod-card img{width:100%;height:130px;object-fit:cover;border-radius:3px;margin-bottom:9px}
+.prod-stars{color:var(--gold);font-size:12px;margin-bottom:2px}
+.prod-reviews{font-size:11px;color:var(--link);margin-bottom:4px}
+.prod-title{font-size:12px;color:var(--text);font-weight:600;line-height:1.35;margin-bottom:5px;flex:1}
+.prod-old{font-size:11px;text-decoration:line-through;color:var(--gray3)}
+.prod-price{font-size:17px;font-weight:800;color:var(--navy)}
+.prod-price sup{font-size:11px;font-weight:600}
+.prod-save{font-size:11px;color:var(--red);font-weight:600;margin-bottom:2px}
+.btn-add{width:100%;margin-top:10px;padding:7px;background:var(--gold);border-radius:20px;font-size:12px;font-weight:700;color:#fff;transition:background .15s;letter-spacing:.2px}
+.btn-add:hover{background:var(--gold2)}
+
+/* ─── SIGN-IN BAND ────────────────────────────────── */
+.signin-band{
+  background:linear-gradient(135deg,var(--navy) 0%,#1a2d40 100%);
+  margin:12px 18px;border-radius:4px;padding:28px;
+  display:flex;align-items:center;gap:28px;color:#fff;
+}
+.sb-text h3{font-family:var(--font-h);font-size:22px;font-weight:700;margin-bottom:6px}
+.sb-text p{font-size:13px;color:var(--gray3);margin-bottom:16px;line-height:1.5}
+.btn-signin{display:inline-block;padding:11px 30px;background:var(--gold);color:#fff;border-radius:20px;font-weight:700;font-size:14px;transition:background .15s}
+.btn-signin:hover{background:var(--gold2)}
+.sb-img{width:130px;flex-shrink:0}
+.sb-img img{border-radius:8px;width:100%;height:110px;object-fit:cover}
+
+/* ─── WHY US ──────────────────────────────────────── */
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.why-card{text-align:center;padding:18px 10px}
+.why-icon{
+  width:56px;height:56px;border-radius:50%;
+  background:var(--navy);display:flex;align-items:center;justify-content:center;
+  margin:0 auto 12px;border:2px solid var(--gold);
+}
+.why-icon svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8}
+.why-card h4{font-size:13px;font-weight:700;margin-bottom:5px;color:var(--navy)}
+.why-card p{font-size:12px;color:#666;line-height:1.45}
+
+/* ─── SHOWCASE ────────────────────────────────────── */
+.showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sc-card{border-radius:4px;overflow:hidden;background:var(--cream);border:1px solid var(--gray2)}
+.sc-card img{width:100%;height:130px;object-fit:cover;transition:transform .3s}
+.sc-card:hover img{transform:scale(1.05)}
+.sc-body{padding:12px}
+.sc-title{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px;font-family:var(--font-h)}
+.sc-link{font-size:12px;color:var(--link);font-weight:600}
+
+/* ─── BRANDS ──────────────────────────────────────── */
+.brands-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:4px;align-items:center;scrollbar-width:none}
+.brands-row::-webkit-scrollbar{display:none}
+.brand-chip{flex-shrink:0;border:1px solid var(--gray2);border-radius:3px;padding:10px 20px;font-size:13px;font-weight:700;color:var(--navy);background:var(--white);white-space:nowrap;transition:border-color .15s,color .15s}
+.brand-chip:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ─── LOCATION BAND ───────────────────────────────── */
+.loc-band{
+  background:var(--cream);margin:12px 18px;border-radius:4px;
+  padding:22px;display:flex;align-items:center;gap:24px;
+  border:1px solid var(--gray2);
+}
+.loc-band .loc-map{flex:1;min-width:0}
+.loc-band .loc-map iframe{width:100%;height:180px;border-radius:3px;border:none}
+.loc-info{flex:1;min-width:0}
+.loc-info h3{font-family:var(--font-h);font-size:20px;font-weight:700;color:var(--navy);margin-bottom:10px}
+.loc-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.loc-row svg{width:18px;height:18px;flex-shrink:0;margin-top:1px;stroke:var(--gold);fill:none;stroke-width:2}
+.loc-row span{font-size:13px;color:var(--text);line-height:1.4}
+.open-badge{display:inline-flex;align-items:center;gap:6px;background:#e8f5e9;color:#2e7d32;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;margin-top:4px}
+.open-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:#2e7d32;display:block}
+
+/* ─── FOOTER ──────────────────────────────────────── */
+.footer-back{background:var(--navy)}
+.footer-back-btn{text-align:center;padding:14px;color:#fff;font-size:13px;cursor:pointer;border-bottom:1px solid #1e3040;transition:background .15s}
+.footer-back-btn:hover{background:var(--navy2)}
+.footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:30px 26px;border-bottom:1px solid #1e3040}
+.footer-col h4{color:#fff;font-family:var(--font-h);font-size:16px;margin-bottom:12px}
+.footer-col a{display:block;color:var(--gray3);font-size:13px;margin-bottom:8px;transition:color .15s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{text-align:center;padding:18px;color:var(--gray3);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.footer-logo{font-family:var(--font-h);font-size:22px;font-weight:700;color:#fff}
+.footer-logo span{color:var(--gold)}
+
+/* ─── MOBILE BOTTOM NAV ────────────────────────────── */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);border-top:1px solid var(--navy2);z-index:900}
+.mob-nav-inner{display:flex}
+.mob-nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;color:var(--gray3);font-size:10px;gap:3px;transition:color .15s}
+.mob-nav-item svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mob-nav-item.active,.mob-nav-item:hover{color:var(--gold)}
+
+/* ─── RESPONSIVE ─────────────────────────────────── */
+@media(max-width:768px){
+  .topbar{flex-wrap:wrap;gap:6px;padding:8px 12px}
+  .topbar-deliver,.logo-sub{display:none}
+  .topbar-actions a span:first-child{display:none}
+  .topbar-search{width:100%;order:3;flex-basis:100%;max-width:100%}
+  .topbar-actions{gap:2px}
+  .section{margin:8px 10px;padding:14px}
+  .sec-title{font-size:18px}
+  .cat-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .deals-grid{grid-template-columns:1fr}
+  .deal-card img{height:200px}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .showcase-grid{grid-template-columns:1fr 1fr}
+  .footer-cols{grid-template-columns:1fr 1fr;padding:20px 14px}
+  .signin-band{flex-direction:column;gap:14px;padding:18px}
+  .sb-img{display:none}
+  .hero-slide img{height:260px}
+  .hero-content{max-width:210px;padding:14px 16px}
+  .hero-content h2{font-size:18px}
+  .hero-content p{display:none}
+  .loc-band{flex-direction:column;gap:16px;margin:8px 10px}
+  .mob-nav{display:block}
+  body{padding-bottom:62px}
+}
+@media(max-width:420px){
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+  .showcase-grid{grid-template-columns:1fr 1fr}
+  .prod-card{min-width:148px;max-width:148px}
+  .footer-cols{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ① TOPBAR -->
+<header class="topbar">
+  <div class="logo-wrap">
+    <div class="logo-icon">
+      <!-- watch icon -->
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="7" stroke="#fff" stroke-width="1.8" fill="none"/><polyline points="12,8 12,12 14.5,14.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" fill="none"/><rect x="9" y="2" width="6" height="3" rx="1" fill="#fff"/><rect x="9" y="19" width="6" height="3" rx="1" fill="#fff"/></svg>
+    </div>
+    <div>
+      <div class="logo-text">The <span>Watch</span> Centre</div>
+      <div class="logo-sub">Harare, Zimbabwe</div>
+    </div>
+  </div>
+  <div class="topbar-deliver">
+    <span>Located at</span>
+    <strong>📍 The Avenues, Harare</strong>
+  </div>
+  <div class="topbar-search">
+    <select>
+      <option>All</option>
+      <option>Wooden Watches</option>
+      <option>Smartwatches</option>
+      <option>Brand Watches</option>
+      <option>Wallets</option>
+      <option>Accessories</option>
+    </select>
+    <input type="text" placeholder="Search watches, wallets, accessories…">
+    <button class="sbtn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </div>
+  <div class="topbar-actions">
+    <a href="#">
+      <span>Hello, Sign in</span>
+      <span>Account &amp; Lists ▾</span>
+    </a>
+    <a href="#">
+      <span>Returns</span>
+      <span>&amp; Orders</span>
+    </a>
+    <a href="#" class="cart-btn">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+      <span class="cart-count">0</span>
+      Cart
+    </a>
+  </div>
+</header>
+
+<!-- NAV STRIP -->
+<nav class="navbar">
+  <a href="#" class="hbg">
+    <svg viewBox="0 0 24 24"><rect y="4" width="24" height="2"/><rect y="11" width="24" height="2"/><rect y="18" width="24" height="2"/></svg>
+    All
+  </a>
+  <a href="#">Today's Deals</a>
+  <a href="#wooden">Wooden Watches</a>
+  <a href="#smartwatches">Smartwatches</a>
+  <a href="#brand">Brand Watches</a>
+  <a href="#wallets">Leather Wallets</a>
+  <a href="#accessories">Accessories</a>
+  <a href="#location">Visit Us</a>
+  <a href="#">WhatsApp Us</a>
+</nav>
+
+<!-- ② HERO CAROUSEL -->
+<section class="hero-wrap" aria-label="Featured promotions">
+  <div class="hero-track" id="heroTrack">
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1400&q=85" alt="Premium Watches">
+      <div class="hero-content">
+        <h2>Genuine Watches, Guaranteed</h2>
+        <p>No fakes. No refurbs. Every watch brand-new, high quality, and sourced directly.</p>
+        <a href="#wooden" class="btn-hero">Shop All Watches</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=1400&q=85" alt="Wooden Watches">
+      <div class="hero-content">
+        <h2>Handcrafted Wooden Watches</h2>
+        <p>From zebra-wood to ebony — natural beauty on your wrist. Starting at US$15.</p>
+        <a href="#wooden" class="btn-hero">Explore Wooden</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=1400&q=85" alt="Samsung Smartwatches">
+      <div class="hero-content">
+        <h2>Samsung Smartwatches</h2>
+        <p>Galaxy Watch 4, Watch 8, and Galaxy Fit3 — brand new, boxed, European versions.</p>
+        <a href="#smartwatches" class="btn-hero">Shop Smartwatches</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img src="https://images.unsplash.com/photo-1590548784585-643d2b9f2925?w=1400&q=85" alt="Leather Wallets">
+      <div class="hero-content">
+        <h2>Genuine Leather Wallets</h2>
+        <p>Crazy-horse leather, nappa leather & more — premium quality at just US$10.</p>
+        <a href="#wallets" class="btn-hero">Shop Wallets</a>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arr l" id="heroPrev" aria-label="Previous">&#10094;</button>
+  <button class="hero-arr r" id="heroNext" aria-label="Next">&#10095;</button>
+  <div class="hero-dots" id="heroDots">
+    <span class="active"></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- ③ SHOP BY CATEGORY -->
+<section class="section" id="categories">
+  <h2 class="sec-title">Shop by Category</h2>
+  <div class="cat-grid">
+    <a href="#wooden" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=300&h=300&fit=crop&q=80" alt="Wooden Watches">
+      <span>Wooden Watches</span>
+    </a>
+    <a href="#smartwatches" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=300&h=300&fit=crop&q=80" alt="Smartwatches">
+      <span>Smartwatches</span>
+    </a>
+    <a href="#brand" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop&q=80" alt="Brand Watches">
+      <span>Brand Watches</span>
+    </a>
+    <a href="#wallets" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1590548784585-643d2b9f2925?w=300&h=300&fit=crop&q=80" alt="Leather Wallets">
+      <span>Leather Wallets</span>
+    </a>
+    <a href="#accessories" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=300&h=300&fit=crop&q=80" alt="Watch Straps">
+      <span>Watch Straps &amp; Bands</span>
+    </a>
+    <a href="#" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300&h=300&fit=crop&q=80" alt="Ladies Watches">
+      <span>Ladies Watches</span>
+    </a>
+    <a href="#" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=300&h=300&fit=crop&q=80" alt="Men's Watches">
+      <span>Men's Watches</span>
+    </a>
+    <a href="#" class="cat-card">
+      <img src="https://images.unsplash.com/photo-1466721591366-2d5fba72006d?w=300&h=300&fit=crop&q=80" alt="Gifts">
+      <span>Gift Ideas</span>
+    </a>
+  </div>
+</section>
+
+<!-- ④ HOT DEALS BANNER -->
+<section class="section">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Today's Best Deals</h2>
+    <a href="#" class="sec-link">See all deals</a>
+  </div>
+  <div class="deals-grid">
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=700&q=80" alt="Wooden Watches">
+      <div class="deal-badge">From US$15</div>
+      <div class="deal-label">Handcrafted Wooden Watches</div>
+    </div>
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=700&q=80" alt="Samsung Watches">
+      <div class="deal-badge">Save 19%</div>
+      <div class="deal-label">Samsung Galaxy Smartwatches</div>
+    </div>
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1590548784585-643d2b9f2925?w=700&q=80" alt="Leather Wallets">
+      <div class="deal-badge">Save 33%</div>
+      <div class="deal-label">Genuine Leather Wallets – US$10</div>
+    </div>
+    <div class="deal-card">
+      <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=700&q=80" alt="Watch Straps">
+      <div class="deal-badge">From US$4</div>
+      <div class="deal-label">Samsung Watch Straps &amp; Bands</div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑤ WOODEN WATCHES SCROLL -->
+<section class="section" id="wooden">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Wooden Watches</h2>
+    <a href="#" class="sec-link">See all</a>
+  </div>
+  <div class="prod-scroll">
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=300&h=200&fit=crop&q=80" alt="Men's Striped Chronograph">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">64 reviews</div>
+      <div class="prod-title">Men's Striped Chronograph</div>
+      <div class="prod-price"><sup>US$</sup>35</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=300&h=200&fit=crop&q=80" alt="Men's Round Watch Zebra-wood">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">41 reviews</div>
+      <div class="prod-title">Men's Round Watch – Zebra-wood</div>
+      <div class="prod-price"><sup>US$</sup>25</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1617625802912-cde586faf749?w=300&h=200&fit=crop&q=80" alt="Wood Bracelet Watch">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">38 reviews</div>
+      <div class="prod-title">Wood Bracelet Watch</div>
+      <div class="prod-price"><sup>US$</sup>25</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1586281380117-5a60ae2050cc?w=300&h=200&fit=crop&q=80" alt="Bamboo Leather-Strap Watch">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">27 reviews</div>
+      <div class="prod-title">Bamboo &amp; Leather-Strap Watch</div>
+      <div class="prod-price"><sup>US$</sup>15</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1598511726623-d2e9996892f0?w=300&h=200&fit=crop&q=80" alt="Mechanical Wooden Watch">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">52 reviews</div>
+      <div class="prod-title">Mechanical Wooden Watch</div>
+      <div class="prod-price"><sup>US$</sup>45</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1542496658-e33a6d0d45f6?w=300&h=200&fit=crop&q=80" alt="Wooden Chronograph">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">33 reviews</div>
+      <div class="prod-title">Wooden Chronograph</div>
+      <div class="prod-price"><sup>US$</sup>35</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1575011482821-7d3dcc77c22f?w=300&h=200&fit=crop&q=80" alt="Men's Ebony-wood Watch">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">19 reviews</div>
+      <div class="prod-title">Men's Ebony-wood Round Watch</div>
+      <div class="prod-price"><sup>US$</sup>25</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=300&h=200&fit=crop&q=80" alt="Minimalist Ladies Watch">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">44 reviews</div>
+      <div class="prod-title">Minimalist Ladies Wooden Watch</div>
+      <div class="prod-price"><sup>US$</sup>25</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ SIGN-IN BAND -->
+<div class="signin-band">
+  <div class="sb-text">
+    <h3>Sign in for the best experience</h3>
+    <p>Access exclusive deals, save your favourites, and get personalised watch recommendations.</p>
+    <a href="#" class="btn-signin">Sign in securely</a>
+    <br><br>
+    <a href="https://wa.me/263789483815" style="color:var(--gold);font-size:13px;font-weight:600;">💬 WhatsApp us: 0776 067 963 →</a>
+  </div>
+  <div class="sb-img">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80" alt="Premium watch">
+  </div>
+</div>
+
+<!-- ⑦ SMARTWATCHES SCROLL -->
+<section class="section" id="smartwatches">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Smartwatches</h2>
+    <a href="#" class="sec-link">See all</a>
+  </div>
+  <div class="prod-scroll">
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=300&h=200&fit=crop&q=80" alt="Samsung Galaxy Watch 8">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">122 reviews</div>
+      <div class="prod-title">Samsung Galaxy Watch 8 – 44mm. Boxed. Brand New</div>
+      <div class="prod-price"><sup>US$</sup>349</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=300&h=200&fit=crop&q=80" alt="Samsung Galaxy Watch 4">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">87 reviews</div>
+      <div class="prod-title">Samsung Galaxy Watch 4 – Brand New. European Version</div>
+      <div class="prod-old">US$160.00</div>
+      <div class="prod-save">Save US$11</div>
+      <div class="prod-price"><sup>US$</sup>149</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1617625802912-cde586faf749?w=300&h=200&fit=crop&q=80" alt="Samsung Galaxy Fit3">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">56 reviews</div>
+      <div class="prod-title">Samsung Galaxy Fit3 Smartwatch</div>
+      <div class="prod-old">US$80.00</div>
+      <div class="prod-save">Save US$15</div>
+      <div class="prod-price"><sup>US$</sup>65</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=300&h=200&fit=crop&q=80" alt="Charging Cable">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">30 reviews</div>
+      <div class="prod-title">Samsung Galaxy Fit3 Charging Cable – USB-C &amp; USB-A</div>
+      <div class="prod-price"><sup>US$</sup>5</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ BRAND WATCHES -->
+<section class="section" id="brand">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Genuine Brand Watches</h2>
+    <a href="#" class="sec-link">See all</a>
+  </div>
+  <div class="prod-scroll">
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop&q=80" alt="Timex Expedition">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">78 reviews</div>
+      <div class="prod-title">Timex Expedition – Genuine Brand</div>
+      <div class="prod-price"><sup>US$</sup>70</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=300&h=200&fit=crop&q=80" alt="Ladies Round Watch">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">52 reviews</div>
+      <div class="prod-title">Ladies Round Watch – Stainless Steel</div>
+      <div class="prod-price"><sup>US$</sup>25</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1525904097878-94fb15835963?w=300&h=200&fit=crop&q=80" alt="Men's Round Bracelet Watch">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">39 reviews</div>
+      <div class="prod-title">Men's Round Bracelet Watch</div>
+      <div class="prod-price"><sup>US$</sup>25</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑨ LEATHER WALLETS SCROLL -->
+<section class="section" id="wallets">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Genuine Leather Wallets</h2>
+    <a href="#" class="sec-link">See all</a>
+  </div>
+  <div class="prod-scroll">
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=300&h=200&fit=crop&q=80" alt="Men's Bifold Wallet">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">94 reviews</div>
+      <div class="prod-title">Men's Bifold Wallet – Emerald Green Genuine Leather</div>
+      <div class="prod-old">US$15.00</div>
+      <div class="prod-save">Save US$5</div>
+      <div class="prod-price"><sup>US$</sup>10</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1590548784585-643d2b9f2925?w=300&h=200&fit=crop&q=80" alt="Men's Bifold with Clip">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">61 reviews</div>
+      <div class="prod-title">Men's Bifold Wallet with Clip – Crazy-Horse Leather</div>
+      <div class="prod-old">US$15.00</div>
+      <div class="prod-price"><sup>US$</sup>10</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=300&h=200&fit=crop&q=80" alt="Men's Wide Bifold">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">47 reviews</div>
+      <div class="prod-title">Men's Leather Wide-Type Bifold</div>
+      <div class="prod-old">US$15.00</div>
+      <div class="prod-price"><sup>US$</sup>10</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1581339813316-b0c80e5f3a11?w=300&h=200&fit=crop&q=80" alt="Ladies Coin Purse">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">38 reviews</div>
+      <div class="prod-title">Ladies Coin Purse – Crazy-Horse Leather, Green</div>
+      <div class="prod-old">US$15.00</div>
+      <div class="prod-price"><sup>US$</sup>10</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=200&fit=crop&q=80" alt="Men's Black Trifold">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">55 reviews</div>
+      <div class="prod-title">Men's Black Trifold Wallet – Soft Nappa Leather</div>
+      <div class="prod-old">US$15.00</div>
+      <div class="prod-price"><sup>US$</sup>10</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1624380083069-27f55ebc6ee5?w=300&h=200&fit=crop&q=80" alt="Men's Plain Bifold Brown">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">29 reviews</div>
+      <div class="prod-title">Men's Plain Bifold Wallet – Brown Genuine Leather</div>
+      <div class="prod-old">US$15.00</div>
+      <div class="prod-price"><sup>US$</sup>10</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- ⑩ ACCESSORIES -->
+<section class="section" id="accessories">
+  <div class="sec-hdr">
+    <h2 class="sec-title">Watch &amp; Smartwatch Accessories</h2>
+    <a href="#" class="sec-link">See all</a>
+  </div>
+  <div class="prod-scroll">
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=300&h=200&fit=crop&q=80" alt="Metallic Bracelet Samsung">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">43 reviews</div>
+      <div class="prod-title">Metallic Bracelet for Samsung – Replacement Band</div>
+      <div class="prod-price"><sup>US$</sup>7</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=300&h=200&fit=crop&q=80" alt="Fabric Strap Samsung">
+      <div class="prod-stars">★★★★☆</div>
+      <div class="prod-reviews">31 reviews</div>
+      <div class="prod-title">Fabric Strap for Samsung Galaxy Watch</div>
+      <div class="prod-price"><sup>US$</sup>4</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1617043786394-f977fa12eddf?w=300&h=200&fit=crop&q=80" alt="Charging Cable">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">18 reviews</div>
+      <div class="prod-title">Samsung Galaxy Fit3 Charging Cable – USB-C/USB-A Magnetic</div>
+      <div class="prod-price"><sup>US$</sup>5</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+    <div class="prod-card">
+      <img src="https://images.unsplash.com/photo-1559638190-e69fc6ceff5a?w=300&h=200&fit=crop&q=80" alt="Luxury Leather Wallet Gift">
+      <div class="prod-stars">★★★★★</div>
+      <div class="prod-reviews">22 reviews</div>
+      <div class="prod-title">Luxury Leather Wallet – Fine Genuine Leather</div>
+      <div class="prod-old">US$15.00</div>
+      <div class="prod-price"><sup>US$</sup>10</div>
+      <button class="btn-add">Add to cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="section">
+  <h2 class="sec-title" style="margin-bottom:18px">Why Shop at The Watch Centre</h2>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">
+        <!-- shield check -->
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <h4>100% Genuine</h4>
+      <p>Every watch is brand-new and authentic. No fakes, no refurbs — ever.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <!-- clock -->
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <h4>Open 24 Hours</h4>
+      <p>Reach us any time via WhatsApp — we're always available for enquiries.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <!-- map pin -->
+        <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <h4>Walk-In Store</h4>
+      <p>Visit us at 39 Josiah Chinamano Ave — cnr. Chinamano &amp; Takawira, Harare.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">
+        <!-- tag / price -->
+        <svg viewBox="0 0 24 24"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+      </div>
+      <h4>Unbeatable Prices</h4>
+      <p>Premium quality watches and wallets at prices that guarantee real value for money.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS WE CARRY -->
+<section class="section">
+  <h2 class="sec-title" style="margin-bottom:14px">Brands We Carry</h2>
+  <div class="brands-row">
+    <div class="brand-chip">Timex</div>
+    <div class="brand-chip">Samsung</div>
+    <div class="brand-chip">Casio</div>
+    <div class="brand-chip">Citizen</div>
+    <div class="brand-chip">Seiko</div>
+    <div class="brand-chip">Orient</div>
+    <div class="brand-chip">Hugo Boss</div>
+    <div class="brand-chip">Daniel Wellington</div>
+    <div class="brand-chip">Fossil</div>
+    <div class="brand-chip">Garmin</div>
+  </div>
+</section>
+
+<!-- SHOWCASE SERVICES -->
+<section class="section">
+  <h2 class="sec-title" style="margin-bottom:14px">Explore Our Collections</h2>
+  <div class="showcase-grid">
+    <a href="#wooden" class="sc-card">
+      <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?w=500&q=80" alt="Wooden Watches">
+      <div class="sc-body">
+        <div class="sc-title">Wooden Watch Collection</div>
+        <div class="sc-link">Shop now →</div>
+      </div>
+    </a>
+    <a href="#smartwatches" class="sc-card">
+      <img src="https://images.unsplash.com/photo-1544117519-31a4b719223d?w=500&q=80" alt="Smartwatches">
+      <div class="sc-body">
+        <div class="sc-title">Samsung Smartwatches</div>
+        <div class="sc-link">Shop now →</div>
+      </div>
+    </a>
+    <a href="#wallets" class="sc-card">
+      <img src="https://images.unsplash.com/photo-1590548784585-643d2b9f2925?w=500&q=80" alt="Leather Wallets">
+      <div class="sc-body">
+        <div class="sc-title">Genuine Leather Wallets</div>
+        <div class="sc-link">Shop now →</div>
+      </div>
+    </a>
+    <a href="#brand" class="sc-card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=80" alt="Brand Watches">
+      <div class="sc-body">
+        <div class="sc-title">Genuine Brand Watches</div>
+        <div class="sc-link">Shop now →</div>
+      </div>
+    </a>
+    <a href="#accessories" class="sc-card">
+      <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=500&q=80" alt="Accessories">
+      <div class="sc-body">
+        <div class="sc-title">Straps &amp; Accessories</div>
+        <div class="sc-link">Shop now →</div>
+      </div>
+    </a>
+    <a href="#" class="sc-card">
+      <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500&q=80" alt="Ladies Collection">
+      <div class="sc-body">
+        <div class="sc-title">Ladies Watch Collection</div>
+        <div class="sc-link">Shop now →</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<div class="loc-band" id="location">
+  <div class="loc-info">
+    <h3>Visit Our Store</h3>
+    <div class="loc-row">
+      <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <span>39 Josiah Chinamano Ave — cnr. Chinamano &amp; Takawira<br>The Avenues, Harare, Zimbabwe</span>
+    </div>
+    <div class="loc-row">
+      <svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+      <span>0776 067 963</span>
+    </div>
+    <div class="loc-row">
+      <svg viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      <span>WhatsApp: <a href="https://wa.me/263789483815" style="color:var(--gold);font-weight:600">+263 78 948 3815</a></span>
+    </div>
+    <div class="open-badge">Open Now – 24 Hours</div>
+  </div>
+  <div class="loc-map">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.2!2d31.0450!3d-17.8216!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a4e706a5c7a5%3A0x0!2sJosiah%20Chinamano%20Ave%2C%20Harare!5e0!3m2!1sen!2szw!4v1680000000000"
+      allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      title="The Watch Centre location">
+    </iframe>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer-back">
+  <div class="footer-back-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</div>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h4>The Watch Centre</h4>
+      <a href="#">About Us</a>
+      <a href="#">Our Story</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#wooden">Wooden Watches</a>
+      <a href="#smartwatches">Smartwatches</a>
+      <a href="#wallets">Leather Wallets</a>
+      <a href="#accessories">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Service</h4>
+      <a href="#">Returns Policy</a>
+      <a href="#">Delivery Info</a>
+      <a href="#">Track My Order</a>
+      <a href="#">FAQs</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <a href="https://wa.me/263789483815">WhatsApp: 0776 067 963</a>
+      <a href="#">39 Josiah Chinamano Ave</a>
+      <a href="#">Harare, Zimbabwe</a>
+      <a href="#">Open 24 Hours</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-logo">The <span>Watch</span> Centre</div>
+    <p>© 2025 The Watch Centre Zimbabwe. All rights reserved.</p>
+    <p>Genuine brand-new watches, wallets &amp; accessories — guaranteed.</p>
+  </div>
+</footer>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mob-nav" aria-label="Mobile navigation">
+  <div class="mob-nav-inner">
+    <a href="#" class="mob-nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+      Home
+    </a>
+    <a href="#categories" class="mob-nav-item">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" stroke-linecap="round"/><rect x="14" y="3" width="7" height="7" stroke-linecap="round"/><rect x="3" y="14" width="7" height="7" stroke-linecap="round"/><rect x="14" y="14" width="7" height="7" stroke-linecap="round"/></svg>
+      Categories
+    </a>
+    <a href="#" class="mob-nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Search
+    </a>
+    <a href="#location" class="mob-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      Find Us
+    </a>
+    <a href="https://wa.me/263789483815" class="mob-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<script>
+const track = document.getElementById('heroTrack');
+const dots  = document.querySelectorAll('#heroDots span');
+let cur = 0, total = 4, timer;
+
+function goTo(i){
+  cur = (i + total) % total;
+  track.style.transform = `translateX(-${cur * 100}%)`;
+  dots.forEach((d,idx) => d.classList.toggle('active', idx === cur));
+}
+document.getElementById('heroPrev').addEventListener('click', () => { goTo(cur-1); reset(); });
+document.getElementById('heroNext').addEventListener('click', () => { goTo(cur+1); reset(); });
+dots.forEach((d,i) => d.addEventListener('click', () => { goTo(i); reset(); }));
+function reset(){ clearInterval(timer); timer = setInterval(() => goTo(cur+1), 5000); }
+reset();
+
+// Touch swipe
+let sx = 0;
+track.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+track.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  if(Math.abs(dx) > 40){ dx < 0 ? goTo(cur+1) : goTo(cur-1); reset(); }
+});
+</script>
+</body>
+</html>
